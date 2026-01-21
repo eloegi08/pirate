@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ching Shih - The Pirate Queen</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #7e8ba3 100%);
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            color: #fff;
+            padding: 80px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="50" font-size="50" opacity="0.1">⚓</text></svg>') repeat;
+            opacity: 0.1;
+        }
+
+        h1 {
+            font-size: 3.5em;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            letter-spacing: 2px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.4em;
+            font-style: italic;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .intro-section {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+
+        .intro-section p {
+            font-size: 1.2em;
+            line-height: 1.8;
+            color: #34495e;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #f39c12 0%, #e74c3c 100%);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+        .story-section {
+            background: white;
+            padding: 50px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+        }
+
+        .story-section h2 {
+            color: #2c3e50;
+            font-size: 2.2em;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #e74c3c;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .stat-label {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .achievements {
+            margin-top: 40px;
+        }
+
+        .achievement-item {
+            background: #f8f9fa;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-left: 5px solid #e74c3c;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .achievement-item h3 {
+            color: #e74c3c;
+            font-size: 1.6em;
+            margin-bottom: 12px;
+        }
+
+        .achievement-item p {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .quote {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 15px;
+            font-size: 1.4em;
+            font-style: italic;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+            margin-top: 50px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2em;
+            }
+            
+            .story-section {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>⚓ Ching Shih ⚓</h1>
+        <p class="subtitle">The Pirate Queen: More Powerful Than Any Royal Navy</p>
+    </header>
+
+    <div class="container">
+        <div class="intro-section">
+            <p>
+                Despite cinema celebrating characters like Blackbeard, the most successful pirate in history was not a European man, 
+                but a Chinese woman named <span class="highlight">Ching Shih</span> (also known as Madame Cheng). 
+                Her story is one of an incredible rise: from former prostitute to commander of the most powerful pirate fleet the world has ever known.
+            </p>
+        </div>
+
+        <div class="story-section">
+            <h2>📊 Her Empire in Numbers</h2>
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number">1,800</div>
+                    <div class="stat-label">War Junks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">80,000</div>
+                    <div class="stat-label">Men Under Her Command</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">1807</div>
+                    <div class="stat-label">Year of Rise to Power</div>
+                </div>
+            </div>
+
+            <div class="quote">
+                "To put this in perspective, the entire United States Navy at the time was minuscule in comparison."
+            </div>
+        </div>
+
+        <div class="story-section">
+            <h2>⚔️ The Incredible Development</h2>
+            <p style="font-size: 1.15em; margin-bottom: 30px;">
+                A former prostitute who married a pirate commander, upon her husband's death in 1807 she took control of the 
+                <span class="highlight">"Red Flag Fleet"</span>. She did not command a single ship, but an armada of 
+                over 1,800 junks and approximately 80,000 men.
+            </p>
+
+            <div class="achievements">
+                <div class="achievement-item">
+                    <h3>👑 Absolute Power</h3>
+                    <p>
+                        She imposed a strict code of laws where disobedience meant beheading on the spot, and repeatedly defeated 
+                        the integrity of the Qing dynasty, as well as crushing Portuguese brigades.
+                    </p>
+                </div>
+
+                <div class="achievement-item">
+                    <h3>🏆 The "Impossible" Ending</h3>
+                    <p>
+                        Unlike almost all famous pirates, Ching Shih <strong>did not die in battle nor was she hanged</strong>. 
+                        She forced the Chinese government to grant her total amnesty. She retired with her loot, opened a gambling house, 
+                        and died peacefully in her bed at the age of 69, managing one of the largest fortunes in Asia.
+                    </p>
+                </div>
+
+                <div class="achievement-item">
+                    <h3>🎯 An Unparalleled Legacy</h3>
+                    <p>
+                        Her story proves that history's most successful pirate not only survived, but thrived, 
+                        negotiating her own exit from the world of piracy with wealth and honor intact. A strategy that 
+                        no other famous pirate ever managed to replicate.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>A true story that surpasses any cinematic legend</p>
+        <p style="margin-top: 10px; opacity: 0.8;">Ching Shih: the woman who ruled the seas</p>
+    </footer>
+</body>
+</html>
